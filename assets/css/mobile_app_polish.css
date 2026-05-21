@@ -1,0 +1,70 @@
+/* =========================================================
+   LulaVend Mobile App Polish Pack
+   Fixes unstyled filters, buttons, desktop app shell, PIN page
+   and makes screens feel like a modern mobile application.
+   ========================================================= */
+:root{--lv-shell:#eef2f7;--lv-card:#fff;--lv-ink:#111827;--lv-soft:#64748b;--lv-line:#e5eaf4;--lv-brand:#4a6cf7;--lv-brand2:#6a3de8;--lv-good:#10b981;--lv-bad:#ef4444;--lv-warn:#f59e0b;}
+html{background:var(--lv-shell);}
+.app-body{background:radial-gradient(circle at top right,rgba(74,108,247,.09),transparent 28%),var(--lv-shell)!important;color:var(--lv-ink);font-family:'DM Sans',Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;}
+.app-body a,.app-body button,.app-body input,.app-body select,.app-body textarea{-webkit-tap-highlight-color:transparent;font-family:inherit;}
+.app-main-wrap{width:100%;}
+/* Modern native control reset */
+.app-body input:not([type=checkbox]):not([type=radio]),.app-body select,.app-body textarea,.filter-date,.app-input{appearance:none;-webkit-appearance:none;border:1px solid var(--lv-line)!important;background:#fff!important;border-radius:16px!important;min-height:48px;padding:12px 15px!important;font-size:14px!important;font-weight:700!important;color:var(--lv-ink)!important;box-shadow:0 8px 22px rgba(15,23,42,.04)!important;outline:none!important;transition:border-color .18s,box-shadow .18s,transform .18s;}
+.app-body select,.filter-date:is(select){padding-right:42px!important;background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%)!important;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px!important;background-size:6px 6px,6px 6px!important;background-repeat:no-repeat!important;}
+.app-body input:focus,.app-body select:focus,.app-body textarea:focus,.filter-date:focus,.app-input:focus{border-color:rgba(74,108,247,.7)!important;box-shadow:0 0 0 4px rgba(74,108,247,.12),0 12px 28px rgba(15,23,42,.06)!important;background:#fff!important;}
+.app-body button,.app-btn-primary,.filter-apply,.empty-cta{border:0;cursor:pointer;}
+.app-btn-primary,.filter-apply,.empty-cta{background:linear-gradient(135deg,var(--lv-brand),var(--lv-brand2))!important;color:#fff!important;box-shadow:0 14px 30px rgba(74,108,247,.24)!important;font-weight:900!important;letter-spacing:-.1px;}
+.app-btn-primary:hover,.filter-apply:hover,.empty-cta:hover{transform:translateY(-1px);filter:saturate(1.05);}
+/* Mobile top logo */
+.app-mobile-brandbar{position:sticky;top:0;z-index:998;background:rgba(255,255,255,.88)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 28px rgba(15,23,42,.06);}
+/* Better page headers */
+.app-page-header,.wallet-hero,.profile-hero,.app-header{background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.11),transparent 24%),linear-gradient(145deg,#101a44,#1c2d70)!important;box-shadow:0 18px 45px rgba(15,23,42,.12);}
+.app-page-header h3{font-size:24px!important;letter-spacing:-.6px;}
+.app-back-btn{width:max-content;border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);}
+/* Filter/search toolbar - fixes default-looking selects */
+.filter-chip-row{display:flex!important;align-items:center!important;gap:10px!important;margin:16px!important;padding:10px!important;background:rgba(255,255,255,.72)!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:22px!important;box-shadow:0 16px 42px rgba(15,23,42,.07)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow-x:auto;scrollbar-width:none;}
+.filter-chip-row::-webkit-scrollbar{display:none;}
+.filter-chip-row .filter-date,.filter-chip-row input,.filter-chip-row select{flex:1 0 145px!important;margin:0!important;}
+.filter-apply{flex:0 0 48px!important;width:48px!important;height:48px!important;border-radius:16px!important;display:grid!important;place-items:center!important;font-size:18px!important;}
+/* Cards */
+.wallet-info-card,.profile-info-card,.app-form-card,.tx-card,.support-panel,.support-chat-card{border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 18px 45px rgba(15,23,42,.08)!important;}
+.tx-card{border-radius:20px!important;margin-bottom:12px!important;transition:transform .16s,box-shadow .16s;}
+.tx-card:hover{transform:translateY(-2px);box-shadow:0 22px 52px rgba(15,23,42,.11)!important;}
+.tx-status{display:inline-flex!important;align-items:center;justify-content:flex-end;gap:5px;text-transform:capitalize;}
+.tx-status::before{content:'';width:7px;height:7px;border-radius:999px;background:#94a3b8;display:inline-block;}
+.tx-status.successful{color:#059669!important}.tx-status.successful::before{background:var(--lv-good)}
+.tx-status.failed{color:#dc2626!important}.tx-status.failed::before{background:var(--lv-bad)}
+.tx-status.pending{color:#d97706!important}.tx-status.pending::before{background:var(--lv-warn)}
+.tx-status.cancelled{color:#64748b!important}.tx-status.cancelled::before{background:#64748b}
+.wallet-mini-row{background:#f8fafc;border:1px solid #eef2f7!important;border-radius:18px;margin-bottom:9px;padding:13px 14px!important;}
+.profile-row{padding:16px 18px!important;gap:14px;}
+.profile-row-value{text-align:right;word-break:break-word;}
+/* PIN/biometric unlock screen fix */
+.pin-body{padding:24px!important;min-height:100vh!important;display:grid!important;place-items:center!important;background:radial-gradient(circle at 50% -10%,#dfe7ff,transparent 34%),linear-gradient(180deg,#f8fafc,#e8edf7)!important;}
+.pin-card{width:min(92vw,420px)!important;border:1px solid rgba(255,255,255,.9);}
+.pin-input{display:block!important;width:170px!important;min-height:58px!important;text-align:center!important;letter-spacing:12px!important;font-size:28px!important;padding-left:24px!important;}
+/* Bottom app navigation - 6 items fixed */
+.bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important;}
+.bottom-nav a{min-width:0;}
+.bottom-nav .nav-label{font-size:10px;}
+.nav-center-action{margin-top:-28px!important;}
+.center-action-ring{width:56px!important;height:56px!important;border-radius:21px!important;}
+@media(max-width:390px){.bottom-nav{left:8px!important;right:8px!important;padding-left:5px!important;padding-right:5px!important}.bottom-nav .nav-label{font-size:9px}.nav-icon-shell{width:28px!important}.bottom-nav a i{font-size:19px!important}.center-action-ring{width:52px!important;height:52px!important}.filter-chip-row{margin-left:12px!important;margin-right:12px!important}.profile-row{align-items:flex-start;flex-direction:column}.profile-row-value{text-align:left}}
+/* Desktop shell fix */
+@media(min-width:768px){
+  .app-body:not(.pin-body){padding-left:260px!important;}
+  .pin-body{padding-left:24px!important;}
+  .sidebar-brand,.bottom-nav{width:260px!important;}
+  .bottom-nav{display:flex!important;grid-template-columns:none!important;}
+  .bottom-nav a{display:flex!important;}
+  .app-mobile-brandbar{display:none!important;}
+  .app-page-header,.wallet-hero,.profile-hero{padding-left:60px!important;padding-right:60px!important;}
+  .filter-chip-row{margin:18px 60px!important;max-width:900px!important;}
+  .transactions-wrap{padding:18px 60px 60px!important;max-width:980px!important;}
+  .wallet-info-card,.profile-info-card{margin-left:60px!important;margin-right:60px!important;max-width:1120px!important;}
+  .app-btn-danger{margin-left:60px!important;margin-right:60px!important;}
+  .wallet-info-card .filter-chip-row{margin:0 0 18px!important;max-width:100%!important;}
+  .nav-center-action{margin-top:0!important;}
+  .center-action-ring{width:auto!important;height:auto!important;border-radius:0!important;}
+}
+@media(min-width:1200px){.app-body:not(.pin-body){padding-left:280px!important}.sidebar-brand,.bottom-nav{width:280px!important}}

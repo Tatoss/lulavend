@@ -1,0 +1,5 @@
+[29-Apr-2026 03:11:08 Africa/Johannesburg] PHP Fatal error:  Uncaught PDOException: SQLSTATE[21S01]: Insert value list does not match column list: 1136 Column count doesn't match value count at row 1 in /home/texcorpc/public_html/work/lulavend/app/buy-airtime.php:1
+Stack trace:
+#0 /home/texcorpc/public_html/work/lulavend/app/buy-airtime.php(1): PDO->prepare()
+#1 {main}
+  thrown in /home/texcorpc/public_html/work/lulavend/app/buy-airtime.php on line 1
